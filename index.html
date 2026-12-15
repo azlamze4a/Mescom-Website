@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3b101b">
+<title>MESCOM | A Celebration of Culture</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lock">
+<div class="progress" id="progress"></div>
+<div class="loader" id="loader" aria-label="MESCOM loading">
+ <div class="static" aria-hidden="true"></div>
+ <div class="load-content">
+  <div class="load-kicker">A celebration of culture • creativity • community</div>
+  <div class="load-title">MESCOM</div><div class="load-sub">TUNE IN. TURN UP. CELEBRATE.</div>
+  <div class="radio-stage"><div class="waves" aria-hidden="true"><i></i><i></i><i></i></div><div class="radio-halo"></div><div class="radio"><div class="radio-face"><div class="speaker"></div><div class="tuner"><div class="needle" id="needle"></div></div></div></div></div>
+  <div class="load-tag">Tuning into the festivities...</div>
+  <div class="load-status" id="loadStatus">Warming up the radio</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="load-meta"><span>MESCOM BROADCAST</span><b id="percent">00%</b></div>
+  <button class="enter" id="enter">Enter website</button>
+ </div>
+</div>
+
+<header class="nav" id="nav">
+ <a class="brandmark" href="#home">MESCOM<small>THE CULTURAL CELEBRATION</small></a>
+ <nav class="navlinks" id="navlinks">
+  <a href="#home">Home</a>
+  <div class="dropdown"><button class="dropbtn">Programs ▾</button><div class="dropmenu">
+   <strong>DAY 1</strong><a href="#day1">Competitions</a><a href="#day1">AI Conclave</a><a href="#day1">Comic Con / Book Fair</a><a href="#day1">Gazal Night</a><a href="#day1">Expos</a>
+   <strong>DAY 2</strong><a href="#day2">Esports</a><a href="#day2">Autoshow</a><a href="#day2">Workshops</a><a href="#day2">Music Concert</a>
+  </div></div>
+  <a href="#sponsors">Sponsors</a><a href="#about">About</a>
+ </nav>
+ <a class="nav-cta" href="#contact">Get in touch</a>
+ <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-bg" aria-hidden="true"></div>
+ <span class="orn o1" aria-hidden="true">✦</span><span class="orn o2" aria-hidden="true">❖</span><span class="orn o3" aria-hidden="true">✺</span><span class="orn o4" aria-hidden="true">✳</span>
+ <div class="hero-content">
+  <div class="kicker">MES College • Presents</div>
+  <h1>MESCOM</h1>
+  <div class="subtitle">A celebration of culture, creativity & connection</div>
+  <div class="date">TWO DAYS &nbsp; • &nbsp; ONE BIG CELEBRATION</div>
+  <div class="hero-actions"><a class="btn primary" href="#day1">Explore events</a><a class="btn" href="#contact">RSVP / Enquire</a></div>
+  <div class="hero-note">TUNE IN TO SOMETHING UNFORGETTABLE</div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="about-grid">
+  <div class="about-art reveal" role="img" aria-label="MESCOM vintage cultural poster inspired artwork"></div>
+  <div class="about-copy reveal"><div class="eyebrow">The story behind the celebration</div><h2>About MESCOM</h2><div class="ornament">✳ ❧ ✳</div>
+   <p>MESCOM brings people together through culture, creativity, ideas and shared experiences. Across two exciting days, the campus becomes a meeting place for competitions, conversations, art, technology, automobiles, music and entertainment.</p>
+   <p>Rooted in a rich cultural spirit and presented with a fresh energy, MESCOM celebrates the people, passions and stories that make every gathering memorable.</p>
+   <a class="btn" style="color:var(--burgundy);margin-top:8px" href="#day1">Discover the programs</a>
+  </div>
+ </div>
+</section>
+
+<section class="section days" id="programs">
+ <div class="section-head reveal"><div class="eyebrow">Two days of experiences</div><h2>Explore the Programs</h2><p>Find your frequency. From ideas and innovation to art, competition and live entertainment, there is something happening across every corner.</p></div>
+ <div class="day-block" id="day1">
+  <div class="day-title reveal"><h3>Day 01</h3><span>IDEAS • ART • CULTURE</span></div>
+  <div class="event-grid">
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">🏆</span></div><div class="event-body"><h4>Competitions</h4><p>Bring your skills, creativity and competitive spirit to the stage.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">A collection of challenges and contests for participants to showcase talent, teamwork and originality. Add individual competition names, rules, registration links and schedules here.</div></div></article>
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">✦</span></div><div class="event-body"><h4>AI Conclave</h4><p>Explore the ideas and technologies shaping tomorrow.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">A space for conversations, demonstrations and fresh perspectives on artificial intelligence, innovation and its real-world possibilities. Speaker and session details can be added here.</div></div></article>
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">🎭</span></div><div class="event-body"><h4>Comic Con / Book Fair</h4><p>Stories, characters, creators and worlds worth getting lost in.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">Discover comics, books, creative displays and pop-culture experiences. Add exhibitors, featured guests and activity details here.</div></div></article>
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">♫</span></div><div class="event-body"><h4>Gazal Night</h4><p>An evening of soulful melodies and timeless poetry.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">A musical gathering celebrating expressive vocals, poetic lyrics and intimate live performance. Artist and timing announcements can be added here.</div></div></article>
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">✺</span></div><div class="event-body"><h4>Expos</h4><p>Explore displays, ideas, creations and discoveries.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">Exhibition spaces for projects, products, creative work and interactive showcases. Add expo categories, stall information and visitor timings here.</div></div></article>
+  </div>
+ </div>
+ <div class="day-block" id="day2">
+  <div class="day-title reveal"><h3>Day 02</h3><span>PLAY • BUILD • PERFORM</span></div>
+  <div class="event-grid">
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">🎮</span></div><div class="event-body"><h4>Esports</h4><p>Bring your game face. Compete, connect and climb the leaderboard.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">Competitive gaming sessions and tournaments. Add game titles, team size, rules, brackets, registration and match schedule here.</div></div></article>
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">🚘</span></div><div class="event-body"><h4>Autoshow</h4><p>A showcase of machines, design and automotive passion.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">A gathering of automotive culture and standout vehicles. Add vehicle categories, display information and visitor guidelines here.</div></div></article>
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">⚙</span></div><div class="event-body"><h4>Workshops</h4><p>Learn something new. Make something meaningful.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">Hands-on learning sessions led by facilitators and practitioners. Add workshop titles, prerequisites, seat limits and registration details here.</div></div></article>
+   <article class="event-card reveal"><div class="event-top"><span class="event-icon">♫</span></div><div class="event-body"><h4>Music Concert</h4><p>Close the celebration with a night full of sound and energy.</p><button class="more">Explore details</button></div><div class="event-details"><div class="inner">A live music experience bringing the crowd together. Add performer announcements, concert timing and entry information here.</div></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section dark" id="sponsors">
+ <div class="section-head reveal"><div class="eyebrow">Made possible together</div><h2>Our Sponsors</h2><p>We are grateful to the partners who help bring the MESCOM experience to life.</p></div>
+ <div class="sponsor-wrap">
+  <div class="sponsor-tier reveal featured"><h3>Title Sponsors</h3><div class="sponsor-feature reveal"><span>PROUDLY PRESENTED WITH</span><strong>YOUR TITLE SPONSOR</strong><span>SPONSOR LOGO PLACEHOLDER</span></div></div>
+  <div class="sponsor-tier reveal"><h3>Associate Sponsors</h3><div class="sponsor-scroll">
+   <div class="sponsor-card"><b>Associate Partner 01</b><small>LOGO PLACEHOLDER</small></div><div class="sponsor-card"><b>Associate Partner 02</b><small>LOGO PLACEHOLDER</small></div><div class="sponsor-card"><b>Associate Partner 03</b><small>LOGO PLACEHOLDER</small></div><div class="sponsor-card"><b>Associate Partner 04</b><small>LOGO PLACEHOLDER</small></div><div class="sponsor-card"><b>Associate Partner 05</b><small>LOGO PLACEHOLDER</small></div>
+  </div></div>
+  <div class="sponsor-tier reveal"><h3>Other Sponsors</h3><div class="other-grid">
+   <div class="sponsor-card"><b>Partner 01</b></div><div class="sponsor-card"><b>Partner 02</b></div><div class="sponsor-card"><b>Partner 03</b></div><div class="sponsor-card"><b>Partner 04</b></div>
+  </div></div>
+ </div>
+</section>
+
+<section class="section dark" id="contact" style="background:linear-gradient(130deg,#3b101b,#5c1b2a)">
+ <div class="contact-grid">
+  <div class="contact-copy reveal"><div class="eyebrow">Questions, collaborations or registrations</div><h2>Message Us</h2><p>Need more information about MESCOM? Send us a message and the organising team can get back to you.</p><p style="color:#d9ad59">Let's make this celebration unforgettable.</p></div>
+  <form class="contact-form reveal" id="contactForm">
+   <div class="field"><label for="name">Your name</label><input id="name" name="name" required placeholder="Enter your name"></div>
+   <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+   <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="+91"></div>
+   <div class="field"><label for="message">Your message</label><textarea id="message" name="message" required placeholder="How can we help?"></textarea></div>
+   <button type="submit">Send message</button><div class="form-note">Demo form: connect this form to your preferred email or backend service before publishing.</div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <div class="footer-top reveal">
+   <div class="footer-brand"><h2>MESCOM</h2><p>A CELEBRATION OF CULTURE & COMMUNITY</p><div class="logos"><div class="logo-placeholder">MES<br>LOGO</div><div class="logo-placeholder">MESCOM<br>LOGO</div><div class="logo-placeholder">UNION<br>LOGO</div><div class="logo-placeholder">CLUB<br>LOGO</div></div></div>
+   <div class="footer-links"><a href="#about">About us</a><a href="#contact">Contact reception</a><a href="#programs">Events</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></div>
+  </div>
+  <div class="copyright"><span>© MESCOM. All rights reserved.</span><span>MADE FOR CULTURE. BUILT FOR CONNECTION.</span></div>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status">Your message has been captured in this demo.</div>
+<script src="js/main.js" defer></script>
+</body>
+</html>
