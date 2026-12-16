@@ -1,0 +1,30 @@
+.contact-form .btn{width:100%}a.more{display:inline-block}
+.wipe{position:fixed;inset:0;z-index:200;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,var(--b),#3b101b);color:#fff6df;font:28px Georgia,serif;border:12px double #c69b45;box-sizing:border-box;clip-path:circle(0 at 50% 50%);animation:open .7s ease-in forwards}
+.wipe i{font-style:normal;font-size:110px;color:var(--a);animation:spin .9s ease-out}
+.wipe.out{clip-path:circle(150%);animation:close .8s .35s ease-in forwards;pointer-events:none}
+@keyframes open{to{clip-path:circle(150%)}}@keyframes close{from{clip-path:circle(150%)}to{clip-path:circle(0)}}
+@keyframes spin{from{transform:rotate(-180deg) scale(.2)}}
+body.ev{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--b),#3b101b 75%);color:#f5ebd5;font-family:Georgia,serif}
+.ev header{display:flex;justify-content:space-between;padding:18px 6vw;border-bottom:1px solid #c69b45}.ev header a{color:#f5d99c;text-decoration:none}
+.ev main{position:relative;z-index:1;max-width:1050px;margin:auto;padding:40px 22px}
+.top,.info{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.ev h1{font-size:clamp(42px,8vw,86px);line-height:1;margin:0;color:var(--a);text-shadow:0 4px #0007}
+.line{font-size:23px;font-style:italic}.ev p,.ev li,.ev dd{line-height:1.7}
+.top img{width:100%;max-width:380px;justify-self:center;box-shadow:12px 12px 0 #0005}
+.cta{display:inline-block;padding:14px 22px;background:var(--a);color:#1c0a10;font-weight:bold;text-decoration:none}
+.info{margin-top:60px;align-items:start}.info>div{background:#fff8e9;color:#2d1b17;border:6px double #c69b45;padding:20px 28px}
+.ev h2{color:#641b2b;font-weight:normal}.ev dt{font-weight:bold}.ev dd{margin:0 0 10px}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.fx span{position:absolute;color:var(--a);opacity:.35;animation:fall linear infinite}
+.fx-data span,.fx-notes span{animation-name:rise}.fx-speed span{animation-name:dash;top:var(--y)}.fx-gears span{animation-name:turn}.fx-pop span,.fx-beams span{animation-name:popin}.fx-pixels span{animation-timing-function:steps(8)}
+.fx-eq span{bottom:0;width:4%;background:var(--a);transform-origin:bottom;animation:eq ease-in-out infinite alternate}
+.fx-beams span{animation-name:sweep;top:-10vh;width:8vw;height:120vh;background:linear-gradient(var(--a),transparent);opacity:.14;transform-origin:top}
+.fx-pixels:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(#0000 0 3px,#0004 3px 4px)}
+.fx-pop:before{content:"";position:fixed;inset:0;background:radial-gradient(#fff2 2px,#0000 3px) 0 0/18px 18px}
+@keyframes fall{from{transform:translateY(-10vh)}to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes rise{from{transform:translateY(110vh)}to{transform:translateY(-10vh) rotate(20deg)}}
+@keyframes dash{from{transform:translateX(-20vw) scaleX(4)}to{transform:translateX(120vw) scaleX(4)}}
+@keyframes turn{to{transform:rotate(360deg)}}@keyframes popin{50%{transform:scale(1.8) rotate(15deg)}}
+@keyframes eq{from{transform:scaleY(.15)}}@keyframes sweep{from{transform:rotate(-30deg)}50%{transform:rotate(30deg)}to{transform:rotate(-30deg)}}
+@media(max-width:700px){.top,.info{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fx,.wipe{display:none}}

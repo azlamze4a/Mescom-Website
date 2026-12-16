@@ -110,9 +110,8 @@
 
   /* ---------- Event cards: smooth expand + subtle 3D tilt ---------- */
   $$('.event-card').forEach(card => {
-    const btn = $('.more', card);
-    btn.setAttribute('aria-expanded', 'false');
-    btn.addEventListener('click', () => {
+    const btn = $('button.more', card);
+    if (btn) btn.addEventListener('click', () => {
       const open = card.classList.toggle('open');
       btn.setAttribute('aria-expanded', open);
     });
@@ -138,11 +137,4 @@
   });
   addEventListener('pointerup', () => { down = false; sc.classList.remove('drag'); });
 
-  /* ---------- Contact form ---------- */
-  const toast = $('#toast');
-  $('#contactForm').addEventListener('submit', e => {
-    e.preventDefault();
-    toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3500);
-    e.target.reset();
-  });
 })();
