@@ -1,176 +1,192 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>Competitions | MESCOM 2027</title>
-<meta name="description" content="Competitions at MESCOM, 11 January 2027.">
-
-<link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../css/events.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Competitions | MESCOM 2027</title>
+  <meta name="description" content="Competitions at MESCOM, 11 January 2027.">
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/events.css">
+  <style>
+    .cp-section{width:min(1100px,92%);margin:48px auto}
+    .cp-section h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem)}
+    .cp-section h2::after{content:"";display:block;width:80px;height:4px;margin:12px auto 32px;border-radius:4px;background:var(--a)}
+    /* 3 cards on top, 2 centred below; one per row on phones */
+    .cp-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:32px;perspective:1000px}
+    .cp-card{width:min(100%,320px);display:flex;flex-direction:column;gap:12px;transition:opacity .7s ease,translate .7s ease}
+    .cp-card.cp-wait{opacity:0;translate:0 50px}
+    .cp-card h3{margin:0;font-size:1.05rem;text-align:center}
+    /* Poster shape: 1080 wide x 1350 tall */
+    .cp-poster{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:12px;border:1px solid var(--a);
+      background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;
+      transition:transform .25s ease,box-shadow .35s ease}
+    .cp-poster span{opacity:.6}
+    .cp-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s ease}
+    .cp-card:hover .cp-poster{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 28px var(--a)}
+    .cp-card:hover img{scale:1.05}
+    .cp-poster::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;translate:-100% 0;
+      background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%)}
+    .cp-card:hover .cp-poster::after{translate:100% 0;transition:translate .8s ease}
+    .cp-register{display:block;text-align:center;padding:12px;border-radius:8px;background:var(--a);color:var(--b);
+      font-weight:700;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+    .cp-register:hover{filter:brightness(1.1);transform:translateY(-3px);box-shadow:0 8px 20px rgba(242,193,78,.45)}
+    .cp-register:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){
+      .cp-section *,.cp-section *::after{transition:none!important}
+      .cp-poster::after{display:none}
+    }
+  </style>
 </head>
 
-<body class="ev fx-confetti"
-style="--a:#f2c14e;--b:#4a1520"
-data-glyph="★"
-data-title="Competitions">
+<body class="ev fx-confetti" style="--a:#f2c14e;--b:#4a1520" data-glyph="★" data-title="Competitions">
 
-<div class="fx" aria-hidden="true"></div>
+  <div class="fx" aria-hidden="true"></div>
 
-<header>
-<a href="../index.html">MESCOM</a>
-<a href="../index.html#day1">Back to Day 1</a>
-</header>
+  <header>
+    <a href="../index.html">MESCOM</a>
+    <a href="../index.html#day1">Back to Day 1</a>
+  </header>
 
-<main>
+  <main>
+    <section class="top">
+      <div>
+        <h1>Competitions</h1>
+        <p class="line">Step up and take the stage</p>
+        <p>Contests that test talent, teamwork and originality.</p>
+        <p class="when">Day 1, 11 January 2027</p>
+      </div>
+      <img src="../assets/posters/competitions.svg" alt="Competitions poster">
+    </section>
 
-<!-- HERO SECTION -->
-<section class="top">
-<div>
-<h1>Competitions</h1>
-<p class="line">Step up and take the stage</p>
-<p>Contests that test talent, teamwork and originality.</p>
-<p class="when">Day 1, 11 January 2027</p>
-</div>
+    <section class="cp-section" aria-labelledby="cp-title">
+      <h2 id="cp-title">Our competitions</h2>
+      <div class="cp-grid">
+        <article class="cp-card">
+          <h3>DESIGNATHON</h3>
+          <div class="cp-poster">
+            <span>Poster coming soon</span>
+            <img src="../assets/posters/competitions/competition-1.png" alt="Competition 1 poster"
+                 onerror="if(this.src.endsWith('.png'))this.src=this.src.slice(0,-4)+'.jpg';else this.hidden=true">
+          </div>
+          <a class="cp-register" href="https://forms.gle/qsiRYstpMMHJ23y87" target="_blank" rel="noopener noreferrer"
+             aria-label="Register for Competition 1">Register</a>
+        </article>
+        <article class="cp-card">
+          <h3>PROMPTATHON</h3>
+          <div class="cp-poster">
+            <span>Poster coming soon</span>
+            <img src="../assets/posters/competitions/competition-2.png" alt="Competition 2 poster"
+                 onerror="if(this.src.endsWith('.png'))this.src=this.src.slice(0,-4)+'.jpg';else this.hidden=true">
+          </div>
+          <a class="cp-register" href="https://forms.gle/qsiRYstpMMHJ23y87" target="_blank" rel="noopener noreferrer"
+             aria-label="Register for Competition 2">Register</a>
+        </article>
+        <article class="cp-card">
+          <h3>HACKANOVA</h3>
+          <div class="cp-poster">
+            <span>Poster coming soon</span>
+            <img src="../assets/posters/competitions/competition-3.png" alt="Competition 3 poster"
+                 onerror="if(this.src.endsWith('.png'))this.src=this.src.slice(0,-4)+'.jpg';else this.hidden=true">
+          </div>
+          <a class="cp-register" href="https://docs.google.com/forms/d/e/1FAIpQLSfDUuamNbBKYHa2UeyKr6zoOrwSvbu6F44ShfbyGx9zVEECYg/viewform" target="_blank" rel="noopener noreferrer"
+             aria-label="Register for Competition 3">Register</a>
+        </article>
+        <article class="cp-card">
+          <h3>IDEA PITCHING</h3>
+          <div class="cp-poster">
+            <span>Poster coming soon</span>
+            <img src="../assets/posters/competitions/competition-4.png" alt="Competition 4 poster"
+                 onerror="if(this.src.endsWith('.png'))this.src=this.src.slice(0,-4)+'.jpg';else this.hidden=true">
+          </div>
+          <a class="cp-register" href="https://docs.google.com/forms/d/e/1FAIpQLSd4j6Douzp5V__hLvHPXrhfy-A6aYzRwjYFAH26CZAfM9QBoQ/viewform" target="_blank" rel="noopener noreferrer"
+             aria-label="Register for Competition 4">Register</a>
+        </article>
+        <article class="cp-card">
+          <h3>IDEATHON</h3>
+          <div class="cp-poster">
+            <span>Poster coming soon</span>
+            <img src="../assets/posters/competitions/competition-5.png" alt="Competition 5 poster"
+                 onerror="if(this.src.endsWith('.png'))this.src=this.src.slice(0,-4)+'.jpg';else this.hidden=true">
+          </div>
+          <a class="cp-register" href="https://docs.google.com/forms/d/e/1FAIpQLScm8jGU8IJRLACETghkHk3dWHkahNOd0pFgWTgnQ_CN_pIdeQ/viewform" target="_blank" rel="noopener noreferrer"
+             aria-label="Register for Competition 5">Register</a>
+        </article>
+      </div>
+    </section>
 
-<img src="../assets/posters/competitions.svg"
-alt="Competitions poster">
-</section>
+    <section class="info competition-info">
+      <div class="info-card expectations">
+        <div class="info-heading">
+          <span class="info-icon">✦</span>
+          <div><span class="info-label">THE EXPERIENCE</span><h2>What to Expect</h2></div>
+        </div>
+        <p class="info-description">Discover your potential, showcase your creativity and compete with talented participants.</p>
+        <ul class="feature-list">
+          <li><span class="feature-icon">♛</span>
+            <div><strong>Stage & Off-stage Events</strong><small>Showcase your talent both on and off the stage.</small></div></li>
+          <li><span class="feature-icon">♟</span>
+            <div><strong>Solo & Team Participation</strong><small>Compete individually or bring your team along.</small></div></li>
+          <li><span class="feature-icon">🏆</span>
+            <div><strong>Exciting Prizes</strong><small>Win recognition and prizes for outstanding performances.</small></div></li>
+        </ul>
+      </div>
 
+      <div class="info-card event-details">
+        <div class="info-heading">
+          <span class="info-icon">◷</span>
+          <div><span class="info-label">PLAN YOUR VISIT</span><h2>Event Details</h2></div>
+        </div>
+        <p class="info-description">Everything you need to know before participating.</p>
+        <div class="detail-list">
+          <div class="detail-item"><span class="detail-icon">📍</span>
+            <div><small>VENUE</small><strong>To be announced</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">◷</span>
+            <div><small>TIME</small><strong>To be announced</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">₹</span>
+            <div><small>ENTRY FEE</small><strong>To be announced</strong></div></div>
+          <div class="detail-item"><span class="detail-icon">✧</span>
+            <div><small>RULES & PRIZES</small><strong>To be announced</strong></div></div>
+        </div>
+      </div>
+    </section>
 
-<!-- EVENT INFORMATION -->
-<section class="info competition-info">
+    <section class="registration-section">
+      <div class="registration-content">
+        <span class="info-label">YOUR MOMENT STARTS HERE</span>
+        <h2>Ready to Compete?</h2>
+        <p>Bring your talent, challenge yourself and make your mark at MESCOM 2027.</p>
+        <a class="cta" href="https://forms.gle/qsiRYstpMMHJ23y87" target="_blank" rel="noopener noreferrer">Register Now →</a>
+        <small>Registration through Google Forms</small>
+      </div>
+    </section>
+  </main>
 
-<!-- WHAT TO EXPECT -->
-<div class="info-card expectations">
-
-<div class="info-heading">
-<span class="info-icon">✦</span>
-<div>
-<span class="info-label">THE EXPERIENCE</span>
-<h2>What to Expect</h2>
-</div>
-</div>
-
-<p class="info-description">
-Discover your potential, showcase your creativity
-and compete with talented participants.
-</p>
-
-<ul class="feature-list">
-<li>
-<span class="feature-icon">♛</span>
-<div>
-<strong>Stage & Off-stage Events</strong>
-<small>Showcase your talent both on and off the stage.</small>
-</div>
-</li>
-
-<li>
-<span class="feature-icon">♟</span>
-<div>
-<strong>Solo & Team Participation</strong>
-<small>Compete individually or bring your team along.</small>
-</div>
-</li>
-
-<li>
-<span class="feature-icon">🏆</span>
-<div>
-<strong>Exciting Prizes</strong>
-<small>Win recognition and prizes for outstanding performances.</small>
-</div>
-</li>
-</ul>
-
-</div>
-
-
-<!-- DETAILS -->
-<div class="info-card event-details">
-
-<div class="info-heading">
-<span class="info-icon">◷</span>
-<div>
-<span class="info-label">PLAN YOUR VISIT</span>
-<h2>Event Details</h2>
-</div>
-</div>
-
-<p class="info-description">
-Everything you need to know before participating.
-</p>
-
-<div class="detail-list">
-
-<div class="detail-item">
-<span class="detail-icon">📍</span>
-<div>
-<small>VENUE</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-<div class="detail-item">
-<span class="detail-icon">◷</span>
-<div>
-<small>TIME</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-<div class="detail-item">
-<span class="detail-icon">₹</span>
-<div>
-<small>ENTRY FEE</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-<div class="detail-item">
-<span class="detail-icon">✧</span>
-<div>
-<small>RULES & PRIZES</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-</div>
-</div>
-
-</section>
-
-
-<!-- REGISTRATION AT BOTTOM -->
-<section class="registration-section">
-
-<div class="registration-content">
-<span class="info-label">YOUR MOMENT STARTS HERE</span>
-
-<h2>Ready to Compete?</h2>
-
-<p>
-Bring your talent, challenge yourself and
-make your mark at MESCOM 2027.
-</p>
-
-<a class="cta"
-   href="https://forms.gle/qsiRYstpMMHJ23y87"
-   target="_blank"
-   rel="noopener noreferrer">
-  Register Now →
-</a>
-
-<small>Registration through Google Forms</small>
-</div>
-
-</section>
-
-</main>
-
-<script src="../js/events.js"></script>
-
+  <script src="../js/events.js"></script>
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cards = document.querySelectorAll('.cp-card');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.filter(e => e.isIntersecting).forEach((e, i) => {
+            setTimeout(() => e.target.classList.remove('cp-wait'), i * 120);
+            io.unobserve(e.target);
+          });
+        }, { threshold: 0.15 });
+        cards.forEach(c => { c.classList.add('cp-wait'); io.observe(c); });
+      }
+      cards.forEach(card => {
+        const box = card.querySelector('.cp-poster');
+        box.addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse') return;
+          const r = box.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          box.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+        });
+        box.addEventListener('pointerleave', () => box.style.transform = '');
+      });
+    })();
+  </script>
 </body>
 </html>
