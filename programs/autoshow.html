@@ -6,130 +6,204 @@
 <title>Autoshow | MESCOM 2027</title>
 <meta name="description" content="Autoshow at MESCOM, 12 January 2027.">
 <link rel="icon" href="../assets/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,600;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/events.css">
 <style>
-:root{--a:#ff5a36;--b:#1c1416;--panel:#2a1f22;--ink:#fff4ee;--mute:#c4b2ad;--lamp:#ffd66b}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--b);color:var(--ink);font:400 16px/1.6 Saira,system-ui,sans-serif;overflow-x:hidden}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
-header,main{max-width:1100px;margin:auto;padding:0 20px}
-header{display:flex;justify-content:space-between;padding-top:18px;padding-bottom:18px}
-header a{text-decoration:none;font-weight:600}
-h1,h2{font-style:italic;font-weight:900;line-height:1.05}
-h1{font-size:clamp(3.2rem,13vw,9rem);animation:launch .8s cubic-bezier(.2,.9,.3,1.2) both}
-h2{font-size:2rem;margin-bottom:16px}
-.line{font-size:1.4rem;color:var(--a);font-weight:600}
-.intro{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:12px}
-.intro>div{flex:1 1 320px}
-.intro p{max-width:60ch}
-.when{margin-top:12px;font-weight:600}
-.poster{width:220px;max-width:100%;border:3px solid var(--a);transform:rotate(3deg)}
+/* ===== AUTOSHOW GALLERY (all classes start with as-) ===== */
+.as-gallery{box-sizing:border-box;width:100%;max-width:1100px;margin:64px auto;padding:0 16px;color:#fff;overflow:hidden}
+.as-gallery *{box-sizing:border-box}
+.as-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:18px}
+.as-head h2{margin:0;font-size:clamp(1.8rem,5vw,3rem);font-style:italic;font-weight:900;color:#fff}
 
-/* Animated show floor */
-.stage{position:relative;height:190px;margin:28px calc(50% - 50vw) 0;overflow:hidden;border-bottom:44px solid #100b0c}
-.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(90deg,var(--lamp) 0 50px,transparent 50px 100px);animation:road .4s linear infinite}
-.streak{position:absolute;right:-200px;height:2px;width:160px;background:linear-gradient(90deg,var(--a),transparent);animation:streak 1.1s linear infinite}
-.streak:nth-child(2){top:60px;animation-delay:.4s}
-.streak:nth-child(3){top:110px;animation-delay:.75s}
-.streak:nth-child(1){top:25px}
-.car{position:absolute;bottom:-4px;left:calc(50% - 180px);width:360px;max-width:92vw;animation:drive 1.8s cubic-bezier(.15,.8,.3,1) both}
-.body{animation:idle .25s ease-in-out infinite alternate}
-.wheel{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
-.beam{animation:flash 2.4s 1.8s both}
-.flag{height:24px;margin:0 calc(50% - 50vw);background:conic-gradient(var(--ink) 25%,#000 0 50%,var(--ink) 0 75%,#000 0) 0 0/24px 24px;animation:wave 1s linear infinite}
+/* race start lights: red one by one, then all green */
+.as-lights{display:flex;gap:8px;padding:10px 14px;background:#000;border-radius:40px}
+.as-lights i{width:18px;height:18px;border-radius:50%;background:#3a1210}
+.as-head.as-in i{animation:as-light 2.4s forwards;animation-delay:calc(var(--n) * .25s)}
+@keyframes as-light{
+  1%,65%{background:#ff2a1a;box-shadow:0 0 14px #ff2a1a}
+  66%,100%{background:#2dff6a;box-shadow:0 0 14px #2dff6a}
+}
 
-section{margin-top:64px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px}
-ul{list-style:none}
-li,dl>div{padding:14px 0 14px 16px;border-left:4px solid var(--panel);transition:border-color .2s,transform .2s}
-li:hover,dl>div:hover{border-color:var(--a);transform:translateX(8px)}
-li span,dd{display:block}
-li span,dt{color:var(--mute)}
-dd{font-weight:600}
+/* moving checkered strip */
+.as-flag{height:20px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/20px 20px;animation:as-flag .8s linear infinite}
+@keyframes as-flag{to{background-position:20px 0}}
 
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.frame{position:relative;aspect-ratio:16/9;background:var(--panel);overflow:hidden;display:grid;place-items:center;color:var(--mute)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.frame:hover img{transform:scale(1.07)}
-.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff5 50%,transparent 60%);transform:translateX(-100%)}
-.frame:hover::after{transform:translateX(100%);transition:transform .7s}
-footer{height:64px}
+.as-track{display:grid;gap:36px;padding:36px 0}
+.as-shot{--from:-110%;--skew:12deg;position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;background:#0d0a0b;
+  border:2px solid var(--a,#ff5a36);border-radius:6px 40px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:box-shadow .3s}
+.as-shot:nth-child(even){--from:110%;--skew:-12deg}
+.as-shot:hover{box-shadow:0 0 36px var(--a,#ff5a36)}
+.as-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .7s}
+.as-shot:hover img{transform:scale(1.06)}
+.as-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.as-empty span{opacity:.6;font-size:.9rem}
 
-@keyframes launch{from{opacity:0;transform:translateX(-60vw) skewX(-25deg)}}
-@keyframes drive{from{transform:translateX(-100vw)}}
-@keyframes idle{to{transform:translateY(2px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes road{to{background-position:-100px 0}}
-@keyframes streak{to{transform:translateX(calc(-100vw - 400px))}}
-@keyframes wave{to{background-position:24px 0}}
-@keyframes flash{0%,20%,40%{opacity:0}10%,30%,60%,100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.streak{display:none}}
+/* headlight sweep */
+.as-shot::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.as-shot.as-in::after{animation:as-sweep 1.1s .7s}
+.as-shot:hover::after{left:130%;transition:left .8s}
+@keyframes as-sweep{to{left:130%}}
+
+/* banners "drive in" from alternate sides */
+.as-js .as-shot{opacity:0}
+.as-js .as-shot.as-in{animation:as-drive .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes as-drive{
+  0%{opacity:0;transform:translateX(var(--from)) skewX(var(--skew))}
+  70%{opacity:1;transform:translateX(0) skewX(calc(var(--skew) / -3))}
+  100%{opacity:1;transform:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .as-gallery *,.as-gallery *::after{animation:none!important;transition:none!important}
+  .as-js .as-shot{opacity:1}
+}
 </style>
 </head>
-<body>
+
+<body class="ev fx-speed" style="--a:#ff5a36;--b:#1c1416" data-glyph="➤" data-title="Autoshow">
+
+<div class="fx" aria-hidden="true"></div>
 
 <header>
-  <a href="../index.html">MESCOM</a>
-  <a href="../index.html#day2">Back to Day 2</a>
+<a href="../index.html">MESCOM</a>
+<a href="../index.html#day2">Back to Day 2</a>
 </header>
 
 <main>
-  <div class="intro">
-    <div>
-      <h1>Autoshow</h1>
-      <p class="line">Machines with character</p>
-      <p>Explore stunning automobiles, customised machines and iconic rides brought together by passionate automotive enthusiasts.</p>
-      <p class="when">Day 2, 12 January 2027</p>
-    </div>
-    <img class="poster" src="../assets/posters/autoshow.svg" alt="Autoshow poster">
-  </div>
 
-  <div class="stage" aria-hidden="true">
-    <i class="streak"></i><i class="streak"></i><i class="streak"></i>
-    <svg class="car" viewBox="0 0 360 130">
-      <g class="body">
-        <path class="beam" d="M335 78L420 62V112L335 90Z" fill="#ffd66b" opacity=".35"/>
-        <path d="M14 96V70L40 62L100 56Q140 22 200 24Q240 26 272 58L325 68Q346 74 345 96H306A34 34 0 0 0 238 96H122A34 34 0 0 0 54 96Z" fill="#ff5a36"/>
-        <path d="M118 56Q148 32 184 32V56ZM194 32Q232 33 255 57H194Z" fill="#1c1416"/>
-        <path d="M14 70L4 52H40L48 62Z" fill="#ff5a36"/>
-        <rect x="325" y="76" width="16" height="9" rx="4" fill="#ffd66b"/>
-      </g>
-      <g class="wheel"><circle cx="88" cy="98" r="28" fill="#050304"/><circle cx="88" cy="98" r="15" fill="#c4b2ad"/><path d="M88 83V113M73 98H103" stroke="#1c1416" stroke-width="4"/></g>
-      <g class="wheel"><circle cx="272" cy="98" r="28" fill="#050304"/><circle cx="272" cy="98" r="15" fill="#c4b2ad"/><path d="M272 83V113M257 98H287" stroke="#1c1416" stroke-width="4"/></g>
-    </svg>
-  </div>
-  <div class="flag" aria-hidden="true"></div>
+<!-- HERO SECTION -->
+<section class="top">
+<div>
+<h1>Autoshow</h1>
+<p class="line">Machines with character</p>
+<p>
+Explore stunning automobiles, customised machines
+and iconic rides brought together by passionate
+automotive enthusiasts.
+</p>
+<p class="when">Day 2, 12 January 2027</p>
+</div>
+<img src="../assets/posters/autoshow.svg" alt="Autoshow poster">
+</section>
 
-  <section class="cards">
-    <div>
-      <h2>What to expect</h2>
-      <ul>
-        <li><strong>Modified vehicles</strong><span>Custom builds, performance upgrades and unique designs.</span></li>
-        <li><strong>Vintage rides</strong><span>Classic automobiles and timeless machines.</span></li>
-        <li><strong>Automotive meet-up</strong><span>Connect with owners and fellow enthusiasts.</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Event details</h2>
-      <dl>
-        <div><dt>Venue</dt><dd>MESCET Front Arena</dd></div>
-        <div><dt>Time</dt><dd>To be announced</dd></div>
-        <div><dt>Entry</dt><dd>Full Pass</dd></div>
-        <div><dt>Rules</dt><dd>Please cooperate with our volunteers</dd></div>
-      </dl>
-    </div>
-  </section>
+<!-- EVENT INFORMATION -->
+<section class="info competition-info">
 
-  <section>
-    <h2>Gallery</h2>
-    <div class="gallery">
-      <div class="frame">Banner coming soon<img src="../assets/posters/autoshow/1.jpg" alt="Autoshow banner 1" onerror="this.remove()"></div>
-      <div class="frame">Banner coming soon<img src="../assets/posters/autoshow/2.jpg" alt="Autoshow banner 2" onerror="this.remove()"></div>
-      <div class="frame">Banner coming soon<img src="../assets/posters/autoshow/3.jpg" alt="Autoshow banner 3" onerror="this.remove()"></div>
-    </div>
-  </section>
-  <footer></footer>
+<!-- WHAT TO EXPECT -->
+<div class="info-card expectations">
+<div class="info-heading">
+<span class="info-icon">➤</span>
+<div>
+<span class="info-label">BUILT TO IMPRESS</span>
+<h2>What to Expect</h2>
+</div>
+</div>
+<p class="info-description">A showcase of automotive passion, style and engineering.</p>
+<ul class="feature-list">
+<li>
+<span class="feature-icon">🏎️</span>
+<div>
+<strong>Modified Vehicles</strong>
+<small>Custom builds, performance upgrades and unique designs.</small>
+</div>
+</li>
+<li>
+<span class="feature-icon">🏍️</span>
+<div>
+<strong>Vintage Rides</strong>
+<small>Classic automobiles and timeless machines.</small>
+</div>
+</li>
+<li>
+<span class="feature-icon">⚙️</span>
+<div>
+<strong>Automotive Meet-up</strong>
+<small>Connect with owners and fellow enthusiasts.</small>
+</div>
+</li>
+</ul>
+</div>
+
+<!-- EVENT DETAILS -->
+<div class="info-card event-details">
+<div class="info-heading">
+<span class="info-icon">◷</span>
+<div>
+<span class="info-label">SHOW INFORMATION</span>
+<h2>Event Details</h2>
+</div>
+</div>
+<p class="info-description">Everything you need before joining the showcase.</p>
+<div class="detail-list">
+<div class="detail-item">
+<span class="detail-icon">📍</span>
+<div><small>VENUE</small><strong>MESCET Front Arena</strong></div>
+</div>
+<div class="detail-item">
+<span class="detail-icon">◷</span>
+<div><small>TIME</small><strong>To be announced</strong></div>
+</div>
+<div class="detail-item">
+<span class="detail-icon">₹</span>
+<div><small>ENTRY FEE</small><strong>Pass-Full</strong></div>
+</div>
+<div class="detail-item">
+<span class="detail-icon">🏆</span>
+<div><small>RULES &amp; CATEGORIES</small><strong>Please Cooperate With Our Volunteers</strong></div>
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- GALLERY -->
+<section class="as-gallery" aria-labelledby="as-title">
+<div class="as-head">
+<h2 id="as-title">The Starting Grid</h2>
+<div class="as-lights" aria-hidden="true">
+<i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i>
+</div>
+</div>
+<div class="as-flag" aria-hidden="true"></div>
+<div class="as-track">
+<!-- Add more photos by copying a <figure> block -->
+<figure class="as-shot">
+<div class="as-empty"><strong>Banner coming soon</strong><span>1920 × 1080 (16:9)</span></div>
+<img src="../assets/posters/autoshow/1.jpg" alt="Autoshow banner 1" onerror="this.remove()">
+</figure>
+<figure class="as-shot">
+<div class="as-empty"><strong>Banner coming soon</strong><span>1920 × 1080 (16:9)</span></div>
+<img src="../assets/posters/autoshow/2.jpg" alt="Autoshow banner 2" onerror="this.remove()">
+</figure>
+<figure class="as-shot">
+<div class="as-empty"><strong>Banner coming soon</strong><span>1920 × 1080 (16:9)</span></div>
+<img src="../assets/posters/autoshow/3.jpg" alt="Autoshow banner 3" onerror="this.remove()">
+</figure>
+</div>
+<div class="as-flag" aria-hidden="true"></div>
+</section>
+
 </main>
+
+<script src="../js/events.js"></script>
+<script>
+(function () {
+  var gallery = document.querySelector('.as-gallery');
+  if (!gallery || !('IntersectionObserver' in window)) return;
+  gallery.classList.add('as-js');
+
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('as-in');
+      watcher.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+
+  gallery.querySelectorAll('.as-head, .as-shot').forEach(function (el) {
+    watcher.observe(el);
+  });
+})();
+</script>
 </body>
 </html>
