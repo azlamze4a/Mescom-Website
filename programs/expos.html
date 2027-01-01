@@ -1,198 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>Expos | MESCOM 2027</title>
-<meta name="description" content="Expos at MESCOM, 11 January 2027.">
-
+<meta name="description" content="Expos at MESCOM, 11 and 12 January 2027.">
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/events.css">
+<style>
+.ex{width:min(1100px,92%);margin:48px auto 72px}
+.ex h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:32px}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.ex-card{overflow:hidden;border:1px solid var(--a);border-radius:16px;background:rgba(0,0,0,.28);transition:transform .3s ease,box-shadow .3s ease}
+.ex-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.ex-img{position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+.ex-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ex-card:hover img{transform:scale(1.06)}
+.ex-text{padding:18px 20px}
+.ex-text h3{margin:0 0 6px;color:var(--a)}
+.ex-text p{margin:0;opacity:.85}
+</style>
 </head>
 
-<body class="ev fx-beams"
-style="--a:#ff9e6d;--b:#143a33"
-data-glyph="◇"
-data-title="Expos">
+<body class="ev fx-beams" style="--a:#ff9e6d;--b:#143a33" data-glyph="◇" data-title="Expos">
 
 <div class="fx" aria-hidden="true"></div>
 
 <header>
 <a href="../index.html">MESCOM</a>
-<a href="../index.html#day1">Back to Day 1</a>
+<a href="../index.html#common">Back to Programs</a>
 </header>
 
 <main>
 
-<!-- HERO -->
-
 <section class="top">
-
 <div>
 <h1>Expos</h1>
-
-<p class="line">See what people are building</p>
-
-<p>
-Discover innovative ideas, creative projects
-and exciting products under one roof.
-</p>
-
-<p class="when">Day 1, 11 January 2027</p>
+<p class="line">Explore, discover and experience</p>
+<p>Visit stalls and displays from many fields under one roof.</p>
+<p class="when">11 and 12 January 2027</p>
 </div>
-
-<img src="../assets/posters/expos.svg"
-alt="Expos poster">
-
+<img src="../assets/posters/expos.svg" alt="Expos poster">
 </section>
 
+<section class="ex">
+<h2>Our Expos</h2>
+<div class="ex-grid">
 
-<!-- INFORMATION -->
+<article class="ex-card">
+<div class="ex-img">🚒<img src="../assets/expos/fire-force.jpg" alt="Fire Force expo" onerror="this.hidden=true"></div>
+<div class="ex-text"><h3>Fire Force</h3><p>Learn about fire safety, rescue work and equipment.</p></div>
+</article>
 
-<section class="info competition-info">
+<article class="ex-card">
+<div class="ex-img">🧵<img src="../assets/expos/khadi.jpg" alt="Khadi expo" onerror="this.hidden=true"></div>
+<div class="ex-text"><h3>Khadi</h3><p>Discover handspun fabrics and traditional craftsmanship.</p></div>
+</article>
 
-<!-- WHAT TO EXPECT -->
+<article class="ex-card">
+<div class="ex-img">✨<img src="../assets/expos/cameo.jpg" alt="CAMEO expo" onerror="this.hidden=true"></div>
+<div class="ex-text"><h3>CAMEO</h3><p>Visit the CAMEO stall and see what's on display.</p></div>
+</article>
 
-<div class="info-card expectations">
+<article class="ex-card">
+<div class="ex-img">🚌<img src="../assets/expos/ksrtc.jpg" alt="KSRTC expo" onerror="this.hidden=true"></div>
+<div class="ex-text"><h3>KSRTC</h3><p>Get to know Kerala's public road transport and its services.</p></div>
+</article>
 
-<div class="info-heading">
-<span class="info-icon">◇</span>
+<article class="ex-card">
+<div class="ex-img">📚<img src="../assets/expos/book-fair.jpg" alt="Book Fair" onerror="this.hidden=true"></div>
+<div class="ex-text"><h3>Book Fair</h3><p>Browse books and find your next favourite read.</p></div>
+</article>
 
-<div>
-<span class="info-label">IDEAS IN ACTION</span>
-<h2>What to Expect</h2>
-</div>
-</div>
-
-<p class="info-description">
-Explore creativity, innovation and technology.
-</p>
-
-<ul class="feature-list">
-
-<li>
-<span class="feature-icon">⚙</span>
-<div>
-<strong>Project Stalls</strong>
-<small>Student projects and working models.</small>
-</div>
-</li>
-
-<li>
-<span class="feature-icon">🚀</span>
-<div>
-<strong>Product Displays</strong>
-<small>Discover products and innovative prototypes.</small>
-</div>
-</li>
-
-<li>
-<span class="feature-icon">◉</span>
-<div>
-<strong>Interactive Booths</strong>
-<small>Explore, interact and experience.</small>
-</div>
-</li>
-
-</ul>
+<article class="ex-card">
+<div class="ex-img">🎪<img src="../assets/expos/others.jpg" alt="Other expo stalls" onerror="this.hidden=true"></div>
+<div class="ex-text"><h3>And Others</h3><p>More stalls and displays to explore.</p></div>
+</article>
 
 </div>
-
-
-<!-- DETAILS -->
-
-<div class="info-card event-details">
-
-<div class="info-heading">
-<span class="info-icon">◷</span>
-
-<div>
-<span class="info-label">PLAN YOUR VISIT</span>
-<h2>Exhibition Details</h2>
-</div>
-</div>
-
-<p class="info-description">
-Important information for visitors.
-</p>
-
-<div class="detail-list">
-
-<div class="detail-item">
-<span class="detail-icon">📍</span>
-<div>
-<small>VENUE</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-<div class="detail-item">
-<span class="detail-icon">◷</span>
-<div>
-<small>TIME</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-<div class="detail-item">
-<span class="detail-icon">₹</span>
-<div>
-<small>ENTRY FEE</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-<div class="detail-item">
-<span class="detail-icon">✧</span>
-<div>
-<small>GUIDELINES</small>
-<strong>To be announced</strong>
-</div>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- REGISTRATION -->
-
-<section class="registration-section">
-
-<div class="registration-content">
-
-<span class="info-label">
-CREATE. EXHIBIT. INSPIRE.
-</span>
-
-<h2>Bring Your Ideas to Life</h2>
-
-<p>
-Showcase your creativity, discover innovation
-and connect with brilliant minds at MESCOM 2027.
-</p>
-
-<a class="cta"
-   href="https://forms.gle/qsiRYstpMMHJ23y87"
-   target="_blank"
-   rel="noopener noreferrer">
-  Register Now →
-</a>
-
-<small>Registration through Google Forms</small>
-
-</div>
-
 </section>
 
 </main>
 
 <script src="../js/events.js"></script>
-
 </body>
 </html>
