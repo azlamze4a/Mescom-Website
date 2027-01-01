@@ -1,3 +1,10 @@
+## Copyright
+
+© 2027 MESCOM'27 | MESCET Kunnukara
+
+All Rights Reserved.
+Unauthorized reproduction or redistribution is prohibited.
+
 MESCOM website
 Run: open index.html in a browser (double-click). Or for a local server:  python3 -m http.server 8000  then visit http://localhost:8000
 Files: index.html | css/style.css | js/main.js | assets/poster.webp
