@@ -6,134 +6,97 @@
 <title>Expos | MESCOM 2027</title>
 <meta name="description" content="Expos at MESCOM, 11 and 12 January 2027.">
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../css/events.css">
 <style>
-.ex,.feat{width:min(1100px,92%);margin:56px auto}
-.ex h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:32px}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:center;padding:clamp(20px,4vw,44px);border:2px solid #ffd23f;border-radius:24px;background:linear-gradient(135deg,rgba(255,210,63,.18),rgba(0,0,0,.4));box-shadow:0 12px 0 rgba(255,210,63,.25)}
-.feat h2{margin:10px 0;font-size:clamp(2rem,5vw,3.2rem);color:#ffd23f}
-.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:#ffd23f;color:#231600;font-weight:700}
-.btn-r{display:inline-block;margin-top:12px;padding:13px 26px;border:0;border-radius:10px;background:#ffd23f;color:#231600;font:700 1rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #a8840f}
-.btn-r:active{transform:translateY(4px);box-shadow:0 1px 0 #a8840f}
-.scene{height:260px;perspective:800px;display:grid;place-items:center}
-.cube{position:relative;width:150px;height:150px;transform-style:preserve-3d;animation:spin 14s linear infinite}
-.cube span{position:absolute;inset:0;display:grid;place-items:center;font-size:4rem;border:2px solid #ffd23f;background:rgba(20,58,51,.88)}
-.cube span:nth-child(1){transform:translateZ(75px)}
-.cube span:nth-child(2){transform:rotateY(90deg) translateZ(75px)}
-.cube span:nth-child(3){transform:rotateY(180deg) translateZ(75px)}
-.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}
-.cube span:nth-child(5){transform:rotateX(90deg) translateZ(75px)}
-.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+*{box-sizing:border-box}
+body{margin:0;overflow-x:hidden;background:linear-gradient(160deg,#143a33,#3b101b 75%) #3b101b;color:#f5ebd5;font:16px/1.6 Georgia,serif}
+img{max-width:100%}
+header{display:flex;justify-content:space-between;gap:12px;padding:16px 5vw;border-bottom:1px solid #c69b45}
+header a{color:#f5d99c;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:0 18px 48px}
+h1,h2,h3{line-height:1.15;margin:0 0 10px}
+h1{font-size:clamp(3rem,14vw,5.5rem);color:#ff9e6d;text-shadow:0 4px #0007}
+h2{font-size:clamp(1.7rem,6vw,2.6rem)}
+.top{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:36px 0}
+.top>div{flex:1 1 300px}
+.top>img{flex:0 1 340px;margin:auto;box-shadow:10px 10px 0 #0005}
+.feat{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:24px;border:2px solid #ffd23f;border-radius:20px;background:#0005}
+.feat>div:first-child{flex:1 1 280px}
+.feat h2{color:#ffd23f}
+.btn{display:inline-block;padding:13px 28px;border-radius:10px;background:#ffd23f;color:#231600;font-weight:700;text-decoration:none;box-shadow:0 5px #a8840f}
+.scene{flex:1 1 200px;height:230px;display:grid;place-items:center;perspective:800px}
+.cube{position:relative;width:120px;height:120px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;border:2px solid #ffd23f;background:#143a33}
+.cube span:nth-child(1){transform:translateZ(60px)}
+.cube span:nth-child(2){transform:rotateY(90deg) translateZ(60px)}
+.cube span:nth-child(3){transform:rotateY(180deg) translateZ(60px)}
+.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(60px)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(60px)}
+.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(60px)}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
-.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
-.ex-card{border:1px solid var(--a);border-radius:16px;background:rgba(0,0,0,.3);transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s}
-.ex-card:hover{box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.ex-img{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:3.5rem;overflow:hidden;border-radius:15px 15px 0 0}
-.ex-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ex-text{padding:18px 20px;transform:translateZ(30px)}
-.ex-text h3{margin:0 0 6px;color:var(--a)}
-.ex-text ul{padding-left:18px;margin:10px 0 0;line-height:1.7}
-.reg{display:grid;gap:14px;max-width:620px;margin:0 auto}
-.reg label{display:grid;gap:6px}
-.reg input,.reg select{width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid var(--a);background:#0e2823;color:#fff;font:inherit}
-.reg .btn-r{justify-self:start}
-.note{opacity:.8;font-size:.9rem}
-@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(35deg)}}
+.list{margin-top:48px}
+.list>h2{text-align:center;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.card{border:1px solid #ff9e6d;border-radius:16px;overflow:hidden;background:#0005;transition:transform .15s}
+.pic{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:3.5rem;background:#ff9e6d22}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.txt{padding:16px 18px}
+.txt h3{color:#ff9e6d}
+.txt p{margin:0}
+.txt ul{margin:8px 0 0;padding-left:18px}
+@media(max-width:600px){
+ .top{padding:24px 0;text-align:center}
+ .top>div,.top>img,.feat>div:first-child,.scene{flex:1 1 100%}
+ .top>img{max-width:260px}
+ .feat{padding:20px 16px}
+ .btn{display:block;text-align:center}
+ .scene{height:200px}
+ .card{display:grid;grid-template-columns:88px 1fr}
+ .pic{aspect-ratio:auto;font-size:2.4rem}
+ .txt{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(35deg)}}
 </style>
 </head>
-
-<body class="ev fx-beams" style="--a:#ff9e6d;--b:#143a33" data-glyph="◇" data-title="Expos">
-
-<div class="fx" aria-hidden="true"></div>
-
-<header>
-<a href="../index.html">MESCOM</a>
-<a href="../index.html#common">Back to Programs</a>
-</header>
-
+<body>
+<header><a href="../index.html">MESCOM</a><a href="../index.html#common">Back to Programs</a></header>
 <main>
-
 <section class="top">
-<div>
-<h1>Expos</h1>
-<p class="line">Explore, discover and experience</p>
-<p>Two days of stalls and displays under one roof, from public services and heritage crafts to books and student ideas. Walk in, ask questions and try things for yourself.</p>
-<p class="when">11 and 12 January 2027</p>
-</div>
-<img src="../assets/posters/expos.svg" alt="Expos poster">
+<div><h1>Expos</h1><p><em>Explore, discover and experience</em></p>
+<p>Stalls and displays under one roof, from public services and heritage crafts to books and student ideas.</p>
+<p><strong>11 and 12 January 2027</strong></p></div>
+<img src="../assets/posters/expos.svg" alt="Expos poster" onerror="this.remove()">
 </section>
-
 <section class="feat" id="school">
-<div>
-<span class="badge">Featured, for school students</span>
+<div><strong>Featured, for school students</strong>
 <h2>Young Innovators Expo</h2>
-<p>School students can show their own working models, projects and ideas to visitors and college students.</p>
-<ul>
-<li>Science, technology, environment and craft projects</li>
-<li>Enter alone or as a team of up to 4</li>
-<li>Registration is needed only for this expo</li>
-</ul>
-<a class="btn-r"class="ws-register" href="https://docs.google.com/forms/d/e/1FAIpQLSfj9aGFOakop1ilu_R3rZeeDZF7b0sSlnAneiBDSK87don6GA/viewform?usp=publish-editor"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Register for Workshop 8">Register</a>
-</div>
+<p>Show your working models, projects and ideas to visitors and college students.</p>
+<ul><li>Science, technology, environment and craft projects</li><li>Enter alone or as a team of up to 4</li><li>Registration is needed only for this expo</li></ul>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfj9aGFOakop1ilu_R3rZeeDZF7b0sSlnAneiBDSK87don6GA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register your project</a></div>
 <div class="scene" aria-hidden="true"><div class="cube"><span>🔬</span><span>🤖</span><span>🌱</span><span>💡</span><span>🚀</span><span>🎨</span></div></div>
 </section>
-
-<section class="ex">
-<h2>Our Expos</h2>
-<div class="ex-grid">
-
-<article class="ex-card">
-<div class="ex-img">🚒<img src="../assets/expos/fire-force.jpg" alt="Fire Force expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>Fire Force</h3><p>Learn how fires are prevented and how rescue teams respond.</p><ul><li>Rescue equipment display</li><li>Fire safety at home and on campus</li></ul></div>
-</article>
-
-<article class="ex-card">
-<div class="ex-img">🧵<img src="../assets/expos/khadi.jpg" alt="Khadi expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>Khadi</h3><p>Handspun, handwoven fabric and the people who make it.</p><ul><li>Fabrics and garments</li><li>The story of khadi in India</li></ul></div>
-</article>
-
-<article class="ex-card">
-<div class="ex-img">✨<img src="../assets/expos/cameo.jpg" alt="CAMEO expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>CAMEO</h3><p>Visit the CAMEO stall and see what’s on display.</p><ul><li>Meet the team</li><li>Ask about their work</li></ul></div>
-</article>
-
-<article class="ex-card">
-<div class="ex-img">🚌<img src="../assets/expos/ksrtc.jpg" alt="KSRTC expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>KSRTC</h3><p>Get to know Kerala’s public road transport.</p><ul><li>Services and routes</li><li>Travel and tour options</li></ul></div>
-</article>
-
-<article class="ex-card">
-<div class="ex-img">📚<img src="../assets/expos/book-fair.jpg" alt="Book Fair" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>Book Fair</h3><p>Browse the shelves and find your next read.</p><ul><li>Malayalam and English titles</li><li>Fiction, study and children’s books</li></ul></div>
-</article>
-
-<article class="ex-card">
-<div class="ex-img">🎪<img src="../assets/expos/others.jpg" alt="Other expo stalls" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>And Others</h3><p>More stalls and displays to explore.</p><ul><li>New ideas and products</li><li>Interactive displays</li></ul></div>
-</article>
-
-</div>
-</section>
+<section class="list"><h2>Our Expos</h2><div class="grid">
+<article class="card"><div class="pic"><span>🚒</span><img src="../assets/expos/fire-force.jpg" alt="Fire Force" onerror="this.remove()"></div>
+<div class="txt"><h3>Fire Force</h3><p>Learn how fires are prevented and how rescue teams respond.</p><ul><li>Rescue equipment display</li><li>Fire safety at home and on campus</li></ul></div></article>
+<article class="card"><div class="pic"><span>🧵</span><img src="../assets/expos/khadi.jpg" alt="Khadi" onerror="this.remove()"></div>
+<div class="txt"><h3>Khadi</h3><p>Handspun, handwoven fabric and the people who make it.</p><ul><li>Fabrics and garments</li><li>The story of khadi in India</li></ul></div></article>
+<article class="card"><div class="pic"><span>✨</span><img src="../assets/expos/cameo.jpg" alt="CAMEO" onerror="this.remove()"></div>
+<div class="txt"><h3>CAMEO</h3><p>Visit the CAMEO stall and see what’s on display.</p><ul><li>Meet the team</li><li>Ask about their work</li></ul></div></article>
+<article class="card"><div class="pic"><span>🚌</span><img src="../assets/expos/ksrtc.jpg" alt="KSRTC" onerror="this.remove()"></div>
+<div class="txt"><h3>KSRTC</h3><p>Get to know Kerala’s public road transport.</p><ul><li>Services and routes</li><li>Travel and tour options</li></ul></div></article>
+<article class="card"><div class="pic"><span>📚</span><img src="../assets/expos/book-fair.jpg" alt="Book Fair" onerror="this.remove()"></div>
+<div class="txt"><h3>Book Fair</h3><p>Browse the shelves and find your next read.</p><ul><li>Malayalam and English titles</li><li>Fiction, study and children’s books</li></ul></div></article>
+<article class="card"><div class="pic"><span>🎪</span><img src="../assets/expos/others.jpg" alt="And Others" onerror="this.remove()"></div>
+<div class="txt"><h3>And Others</h3><p>More stalls and displays to explore.</p><ul><li>New ideas and products</li><li>Interactive displays</li></ul></div></article>
+</div></section>
 </main>
-
-<script src="../js/events.js"></script>
 <script>
-document.getElementById("regForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const lines = [...new FormData(e.target)].map(([k, v]) => `${k}: ${v}`);
-  const text = ["*Young Innovators Expo registration*", ...lines].join("\n");
-  window.open(`https://wa.me/919207880755?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-});
-
 if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
-  document.querySelectorAll(".ex-card").forEach(card => {
+  document.querySelectorAll(".card").forEach(card => {
     card.addEventListener("pointermove", e => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - .5;
       const y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `perspective(900px) rotateX(${-y * 12}deg) rotateY(${x * 12}deg)`;
+      card.style.transform = `perspective(900px) rotateX(${-y*10}deg) rotateY(${x*10}deg)`;
     });
     card.addEventListener("pointerleave", () => card.style.transform = "");
   });
