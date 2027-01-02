@@ -8,17 +8,37 @@
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/events.css">
 <style>
-.ex{width:min(1100px,92%);margin:48px auto 72px}
+.ex,.feat{width:min(1100px,92%);margin:56px auto}
 .ex h2{text-align:center;font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:32px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:center;padding:clamp(20px,4vw,44px);border:2px solid #ffd23f;border-radius:24px;background:linear-gradient(135deg,rgba(255,210,63,.18),rgba(0,0,0,.4));box-shadow:0 12px 0 rgba(255,210,63,.25)}
+.feat h2{margin:10px 0;font-size:clamp(2rem,5vw,3.2rem);color:#ffd23f}
+.badge{display:inline-block;padding:5px 14px;border-radius:99px;background:#ffd23f;color:#231600;font-weight:700}
+.btn-r{display:inline-block;margin-top:12px;padding:13px 26px;border:0;border-radius:10px;background:#ffd23f;color:#231600;font:700 1rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #a8840f}
+.btn-r:active{transform:translateY(4px);box-shadow:0 1px 0 #a8840f}
+.scene{height:260px;perspective:800px;display:grid;place-items:center}
+.cube{position:relative;width:150px;height:150px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;font-size:4rem;border:2px solid #ffd23f;background:rgba(20,58,51,.88)}
+.cube span:nth-child(1){transform:translateZ(75px)}
+.cube span:nth-child(2){transform:rotateY(90deg) translateZ(75px)}
+.cube span:nth-child(3){transform:rotateY(180deg) translateZ(75px)}
+.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(75px)}
+.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
 .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
-.ex-card{overflow:hidden;border:1px solid var(--a);border-radius:16px;background:rgba(0,0,0,.28);transition:transform .3s ease,box-shadow .3s ease}
-.ex-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.ex-img{position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
-.ex-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.ex-card:hover img{transform:scale(1.06)}
-.ex-text{padding:18px 20px}
+.ex-card{border:1px solid var(--a);border-radius:16px;background:rgba(0,0,0,.3);transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s}
+.ex-card:hover{box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.ex-img{position:relative;aspect-ratio:4/3;display:grid;place-items:center;font-size:3.5rem;overflow:hidden;border-radius:15px 15px 0 0}
+.ex-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex-text{padding:18px 20px;transform:translateZ(30px)}
 .ex-text h3{margin:0 0 6px;color:var(--a)}
-.ex-text p{margin:0;opacity:.85}
+.ex-text ul{padding-left:18px;margin:10px 0 0;line-height:1.7}
+.reg{display:grid;gap:14px;max-width:620px;margin:0 auto}
+.reg label{display:grid;gap:6px}
+.reg input,.reg select{width:100%;box-sizing:border-box;padding:12px;border-radius:9px;border:1px solid var(--a);background:#0e2823;color:#fff;font:inherit}
+.reg .btn-r{justify-self:start}
+.note{opacity:.8;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(35deg)}}
 </style>
 </head>
 
@@ -37,10 +57,27 @@
 <div>
 <h1>Expos</h1>
 <p class="line">Explore, discover and experience</p>
-<p>Visit stalls and displays from many fields under one roof.</p>
+<p>Two days of stalls and displays under one roof, from public services and heritage crafts to books and student ideas. Walk in, ask questions and try things for yourself.</p>
 <p class="when">11 and 12 January 2027</p>
 </div>
 <img src="../assets/posters/expos.svg" alt="Expos poster">
+</section>
+
+<section class="feat" id="school">
+<div>
+<span class="badge">Featured, for school students</span>
+<h2>Young Innovators Expo</h2>
+<p>School students can show their own working models, projects and ideas to visitors and college students.</p>
+<ul>
+<li>Science, technology, environment and craft projects</li>
+<li>Enter alone or as a team of up to 4</li>
+<li>Registration is needed only for this expo</li>
+</ul>
+<a class="btn-r"class="ws-register" href="https://docs.google.com/forms/d/e/1FAIpQLSfj9aGFOakop1ilu_R3rZeeDZF7b0sSlnAneiBDSK87don6GA/viewform?usp=publish-editor"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Register for Workshop 8">Register</a>
+</div>
+<div class="scene" aria-hidden="true"><div class="cube"><span>🔬</span><span>🤖</span><span>🌱</span><span>💡</span><span>🚀</span><span>🎨</span></div></div>
 </section>
 
 <section class="ex">
@@ -49,39 +86,58 @@
 
 <article class="ex-card">
 <div class="ex-img">🚒<img src="../assets/expos/fire-force.jpg" alt="Fire Force expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>Fire Force</h3><p>Learn about fire safety, rescue work and equipment.</p></div>
+<div class="ex-text"><h3>Fire Force</h3><p>Learn how fires are prevented and how rescue teams respond.</p><ul><li>Rescue equipment display</li><li>Fire safety at home and on campus</li></ul></div>
 </article>
 
 <article class="ex-card">
 <div class="ex-img">🧵<img src="../assets/expos/khadi.jpg" alt="Khadi expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>Khadi</h3><p>Discover handspun fabrics and traditional craftsmanship.</p></div>
+<div class="ex-text"><h3>Khadi</h3><p>Handspun, handwoven fabric and the people who make it.</p><ul><li>Fabrics and garments</li><li>The story of khadi in India</li></ul></div>
 </article>
 
 <article class="ex-card">
 <div class="ex-img">✨<img src="../assets/expos/cameo.jpg" alt="CAMEO expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>CAMEO</h3><p>Visit the CAMEO stall and see what's on display.</p></div>
+<div class="ex-text"><h3>CAMEO</h3><p>Visit the CAMEO stall and see what’s on display.</p><ul><li>Meet the team</li><li>Ask about their work</li></ul></div>
 </article>
 
 <article class="ex-card">
 <div class="ex-img">🚌<img src="../assets/expos/ksrtc.jpg" alt="KSRTC expo" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>KSRTC</h3><p>Get to know Kerala's public road transport and its services.</p></div>
+<div class="ex-text"><h3>KSRTC</h3><p>Get to know Kerala’s public road transport.</p><ul><li>Services and routes</li><li>Travel and tour options</li></ul></div>
 </article>
 
 <article class="ex-card">
 <div class="ex-img">📚<img src="../assets/expos/book-fair.jpg" alt="Book Fair" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>Book Fair</h3><p>Browse books and find your next favourite read.</p></div>
+<div class="ex-text"><h3>Book Fair</h3><p>Browse the shelves and find your next read.</p><ul><li>Malayalam and English titles</li><li>Fiction, study and children’s books</li></ul></div>
 </article>
 
 <article class="ex-card">
 <div class="ex-img">🎪<img src="../assets/expos/others.jpg" alt="Other expo stalls" onerror="this.hidden=true"></div>
-<div class="ex-text"><h3>And Others</h3><p>More stalls and displays to explore.</p></div>
+<div class="ex-text"><h3>And Others</h3><p>More stalls and displays to explore.</p><ul><li>New ideas and products</li><li>Interactive displays</li></ul></div>
 </article>
 
 </div>
 </section>
-
 </main>
 
 <script src="../js/events.js"></script>
+<script>
+document.getElementById("regForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const lines = [...new FormData(e.target)].map(([k, v]) => `${k}: ${v}`);
+  const text = ["*Young Innovators Expo registration*", ...lines].join("\n");
+  window.open(`https://wa.me/919207880755?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+});
+
+if (matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches) {
+  document.querySelectorAll(".ex-card").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(900px) rotateX(${-y * 12}deg) rotateY(${x * 12}deg)`;
+    });
+    card.addEventListener("pointerleave", () => card.style.transform = "");
+  });
+}
+</script>
 </body>
 </html>
